@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para Mar Mi Novia Hermosaa 💖</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;500&display=swap');
+
+body {
+    margin: 0;
+    height: 100vh;
+    background: radial-gradient(circle at top, #1a1a1a, #000);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Poppins', sans-serif;
+    color: white;
+    overflow: hidden;
+}
+
+/* Fondo animado */
+body::before {
+    content: "";
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,0,100,0.2), transparent 60%);
+    animation: moveBg 10s linear infinite;
+}
+
+@keyframes moveBg {
+    0% { transform: translate(-25%, -25%); }
+    50% { transform: translate(-10%, -10%); }
+    100% { transform: translate(-25%, -25%); }
+}
+
+/* 🔐 Pantalla */
+.lock-screen {
+    text-align: center;
+    z-index: 2;
+}
+
+.display {
+    font-size: 30px;
+    letter-spacing: 12px;
+    margin: 20px 0;
+    transition: 0.2s;
+}
+
+/* Animación al escribir */
+.display.pop {
+    transform: scale(1.2);
+}
+
+/* Error shake */
+.shake {
+    animation: shake 0.4s;
+}
+
+@keyframes shake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-8px); }
+    50% { transform: translateX(8px); }
+    75% { transform: translateX(-8px); }
+    100% { transform: translateX(0); }
+}
+
+.keypad {
+    display: grid;
+    grid-template-columns: repeat(3, 75px);
+    gap: 15px;
+    justify-content: center;
+}
+
+.key {
+    padding: 20px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 15px;
+    cursor: pointer;
+    font-size: 18px;
+    backdrop-filter: blur(5px);
+    transition: 0.2s;
+}
+
+.key:hover {
+    background: rgba(255,255,255,0.3);
+    transform: scale(1.1);
+}
+
+/* 💖 Carta */
+.card {
+    display: none;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(15px);
+    border-radius: 25px;
+    padding: 50px;
+    max-width: 700px;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(255,0,100,0.3);
+    animation: fadeIn 1.5s ease;
+    z-index: 2;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 64px;
+    text-shadow: 0 0 15px rgba(255,255,255,0.8);
+}
+
+p {
+    line-height: 1.6;
+}
+
+/* 💕 Corazones */
+.heart {
+    position: absolute;
+    font-size: 20px;
+    animation: floatUp 6s linear infinite;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+    20% { opacity: 1; }
+    100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="lock-screen" id="lock">
+    <h2>🔑 Ingresa la contraseña</h2>
+    <div class="display" id="display">••••</div>
+
+    <div class="keypad">
+        <div class="key" onclick="press(1)">1</div>
+        <div class="key" onclick="press(2)">2</div>
+        <div class="key" onclick="press(3)">3</div>
+        <div class="key" onclick="press(4)">4</div>
+        <div class="key" onclick="press(5)">5</div>
+        <div class="key" onclick="press(6)">6</div>
+        <div class="key" onclick="press(7)">7</div>
+        <div class="key" onclick="press(8)">8</div>
+        <div class="key" onclick="press(9)">9</div>
+        <div></div>
+        <div class="key" onclick="press(0)">0</div>
+        <div class="key" onclick="clearPass()">⌫</div>
+    </div>
+</div>
+
+<div class="card" id="card">
+    <h1>Mar</h1>
+    <h2>Te amo mucho mi amor</h2>
+
+    <p>
+        Hoy quiero dedicarte unas palabras,<br>
+        Quiero que sepa que eres la mujer mas inteligente y mas bella que e conocido<br>
+        lo increíble, especial y hermosa que eres.<br><br>
+
+        Aunque estemos lejos, te seguiré amando siempre.<br>
+        Siempre te amare y nunca te dejare sola mi corazón.<br>
+        Algún día estaré contigo allá, quiero casarme contigo y tener una familia.<br><br>
+
+        Si el amor tuviera nombre,<br>
+        sin duda llevaría el tuyo.
+    </p>
+
+    <div>Con todo mi corazón - Joel</div>
+</div>
+
+<!-- 🎵 AUDIO (NO TOCADO) -->
+<audio id="music" src="https://files.catbox.moe/72iw0z.mp3"></audio>
+
+<script>
+let password = "";
+const correct = "1603"; // 🔑 NO TOCADO
+
+function press(num) {
+    if (password.length < 4) {
+        password += num;
+    }
+
+    updateDisplay();
+
+    // efecto pop
+    const display = document.getElementById("display");
+    display.classList.add("pop");
+    setTimeout(() => display.classList.remove("pop"), 150);
+
+    if (password.length === 4) {
+        setTimeout(checkPassword, 200);
+    }
+}
+
+function updateDisplay() {
+    document.getElementById("display").textContent = "•".repeat(password.length);
+}
+
+function clearPass() {
+    password = "";
+    updateDisplay();
+}
+
+function checkPassword() {
+    const lock = document.getElementById("lock");
+
+    if (password === correct) {
+        lock.style.opacity = "0";
+        setTimeout(() => {
+            lock.style.display = "none";
+            document.getElementById("card").style.display = "block";
+        }, 500);
+
+        document.getElementById("music").play(); // 🎵 NO TOCADO
+        startHearts();
+
+    } else {
+        lock.classList.add("shake");
+        setTimeout(() => lock.classList.remove("shake"), 400);
+        clearPass();
+    }
+}
+
+function startHearts() {
+    setInterval(() => {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "💖";
+        heart.style.left = Math.random() * 100 + "vw";
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 5000);
+    }, 250);
+}
+</script>
+
+</body>
+</html>
